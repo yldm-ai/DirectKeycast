@@ -1,30 +1,69 @@
 # DirectKeycast
 
-Notice: Under construction. Lightweight usage is now available. If you encounter any issues, feel free to report them in the Issues section.
+A lightweight keystroke visualizer for Windows 10/11. It shows the keys and mouse buttons you press in a floating overlay, which is handy for screencasts, live demos and teaching. Rendering uses Direct2D / DirectWrite; the settings window is built with [msimeui](https://github.com/metasequoiaime/msimeui).
 
-Rev of [Keycastow](https://github.com/brookhong/KeyCastOW).
+DirectKeycast is a rewrite inspired by [KeyCastOW](https://github.com/brookhong/KeyCastOW). If you run into problems, please report them in [Issues](https://github.com/yldm-ai/DirectKeycast/issues).
 
 ![](https://i.postimg.cc/VLGnmh7W/image.png)
 
-## Install with Scoop
+## Install
+
+With [Scoop](https://scoop.sh/):
 
 ```powershell
 scoop bucket add yldm https://github.com/yldm-ai/scoop-bucket
 scoop install yldm/directkeycast
 ```
 
-This installs the latest stable release for Windows 10/11 x64. Version 1.0.0 includes the settings UI and uses a statically linked C++ runtime, so no separate Visual C++ Redistributable is required. You can also download `directkeycast.exe` or the portable ZIP from [Releases](https://github.com/yldm-ai/DirectKeycast/releases).
+Or download `directkeycast.exe` or the portable ZIP from [Releases](https://github.com/yldm-ai/DirectKeycast/releases). It is a single executable for Windows 10/11 x64 with a statically linked C++ runtime, so no Visual C++ Redistributable is needed.
 
-Exit DirectKeycast from its tray menu before updating:
+To update with Scoop, first exit DirectKeycast from its tray menu, then run:
 
 ```powershell
 scoop update
 scoop update directkeycast
 ```
 
-## How to build and run
+## Usage
 
-Requirements: Visual Studio 2022 or 2026 with the "Desktop development with C++" workload, CMake 3.25+, Git.
+1. Start `directkeycast.exe`. It lives in the notification area (tray); only one instance runs at a time.
+2. Type or click anywhere. The keys appear in the overlay (bottom right by default) and fade out after a short idle time. Shortcuts such as `Ctrl + Shift + S` are kept together.
+3. Left-click the tray icon, or run `directkeycast.exe` again, to open the settings window. Right-click the tray icon for the quick menu.
+
+| Hotkey | Action |
+| --- | --- |
+| `Ctrl + Alt + Shift + F11` | Show / hide the key overlay |
+| `Ctrl + Alt + Shift + F12` | Exit |
+
+To exit, use the tray menu, press `Ctrl + Alt + Shift + F12`, or end the process in Task Manager.
+
+### Settings
+
+Changes apply immediately. The main pages are:
+
+- **外观 (Appearance)**: a live overlay preview, dark / light / follow-system theme, overlay font and fallback font, font size (12–32 px), rainbow text, keycap background opacity, corner radius and border thickness.
+- **浮层 (Overlay)**: enable the overlay, also show mouse buttons, idle delay before the overlay fades, number of rows (**显示排数**, 1–5) and the corner of the screen it appears in.
+
+With more than one row, a full row moves upward and typing continues on a new bottom row; the oldest row disappears when the limit is reached. Each row keeps its own idle deadline and fades out linearly over 300 ms once it expires.
+
+Settings are saved to `%LOCALAPPDATA%\DirectKeycast\config.toml`. You can also edit that file while DirectKeycast is closed; [`assets/config/config.toml`](assets/config/config.toml) documents every key:
+
+```toml
+[appearance]
+theme_mode = "dark"          # "dark", "light" or "system"
+font = "Cascadia Mono"
+font_size = 24               # 12–32
+
+[overlay]
+show_mouse = true
+fade_ms = 1500               # idle time before fading, in milliseconds
+rows = 1                     # 1–5
+position = "bottom-right"    # "bottom-right", "bottom-left", "top-right", "top-left"
+```
+
+## Build from source
+
+Requirements: Visual Studio 2022 or 2026 with the "Desktop development with C++" workload, CMake 3.25+ and Git.
 
 ```powershell
 git clone --recursive https://github.com/yldm-ai/DirectKeycast.git
@@ -43,29 +82,22 @@ The scripts pick the newest installed Visual Studio, initialize the `msimeui` su
 | `scripts\lrun.ps1 [-Configuration Release]` | Run an existing build |
 | `scripts\build.ps1` | The underlying script: `-Configuration Debug\|Release`, `-Preset auto\|vs2026\|vs2022`, `-Fresh`, `-Run` |
 
-The wrappers forward extra arguments, e.g. `.\scripts\lcompile.ps1 -Preset vs2022 -Fresh`. You can also use the presets directly (`cmake --preset vs2026` then `cmake --build --preset vs2026-release`) or open the folder in Visual Studio.
+The wrappers forward extra arguments, for example `.\scripts\lcompile.ps1 -Preset vs2022 -Fresh`. You can also use the presets directly (`cmake --preset vs2026`, then `cmake --build --preset vs2026-release`) or open the folder in Visual Studio.
 
-To run the overlay layout and row expiration tests, configure with `-DDIRECTKEYCAST_BUILD_TESTS=ON`, build Release, then run `ctest --test-dir build -C Release --output-on-failure`. After building Release, `./scripts/package.ps1` creates a standalone EXE, portable ZIP and `SHA256SUMS.txt` under `build/packages/<version>/`. For a separate CMake build directory, pass `-BuildDirectory <directory>`.
+- Tests: configure with `-DDIRECTKEYCAST_BUILD_TESTS=ON`, build Release, then run `ctest --test-dir build -C Release --output-on-failure`.
+- Packaging: after a Release build, `./scripts/package.ps1` creates a standalone EXE, a portable ZIP and `SHA256SUMS.txt` under `build/packages/<version>/`. Pass `-BuildDirectory <directory>` for a separate CMake build directory.
+- clangd: `python .\scripts\prepare_env.py` generates `.clangd` with the paths of your checkout.
 
-For clangd, generate `.clangd` with the paths of your checkout:
+## Acknowledgements
 
-```powershell
-python .\scripts\prepare_env.py
-```
+DirectKeycast builds on the work of others:
 
-## Settings
+- [KeyCastOW](https://github.com/brookhong/KeyCastOW) by brookhong (MIT): the original keystroke visualizer that this project reimagines.
+- [msimeui](https://github.com/metasequoiaime/msimeui): the Direct2D / DirectWrite / TSF GUI library used for the settings window (git submodule).
+- Microsoft Windows, Win32, Direct2D, DirectWrite and WIC, which belong to their respective owners.
 
-Left-click the tray icon (or run `directkeycast.exe` again) to open the settings window. Right-click the tray icon for the quick menu.
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
 
-Settings are saved to `%LOCALAPPDATA%\DirectKeycast\config.toml`; `assets\config\config.toml` documents every key.
+## License
 
-The overlay supports 1–5 rows. Choose **显示排数** on the **浮层** settings page. When a row is full, it moves upward and input continues on a new bottom row; the oldest row disappears when the limit is reached. Shortcuts stay together on the same row. Each row keeps its own idle deadline when it moves upward. After the configured idle delay, that row fades out linearly over 300 ms; typing on another row does not extend its lifetime. The transparent window keeps a fixed capacity while typing to avoid resize flicker. The config key is `[overlay].rows` (default: `1`).
-
-## Hotkeys
-
-- `Ctrl + Alt + Shift + F11`: show / hide the key overlay.
-- `Ctrl + Alt + Shift + F12`: exit.
-
-## How to exit
-
-Use the tray menu, press `Ctrl + Alt + Shift + F12`, or kill it from task manager.
+DirectKeycast is free software, released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only).

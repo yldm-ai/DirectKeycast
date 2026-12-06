@@ -13,7 +13,7 @@ $portable = Join-Path $output 'portable'
 New-Item -ItemType Directory -Force "$portable/assets/config" | Out-Null
 Copy-Item -LiteralPath $exe -Destination "$output/directkeycast.exe"
 Copy-Item -LiteralPath $exe -Destination "$portable/directkeycast.exe"
-Copy-Item -LiteralPath "$root/README.md" -Destination $portable
+Copy-Item -LiteralPath "$root/README.md","$root/LICENSE","$root/THIRD_PARTY_NOTICES.md" -Destination $portable
 Copy-Item -LiteralPath "$root/assets/config/config.toml" -Destination "$portable/assets/config/config.toml"
 $zip = Join-Path $output "DirectKeycast-$version-windows-x64.zip"
 Compress-Archive -Path "$portable/*" -DestinationPath $zip -Force
