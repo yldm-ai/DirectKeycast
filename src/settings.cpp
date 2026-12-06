@@ -29,7 +29,7 @@ constexpr int kMinHeightDip = 520;
 constexpr float kSidebarWidth = 200.0f;
 constexpr float kContentMaxWidth = 900.0f;
 constexpr const wchar_t *kWindowTitle = L"Settings";
-constexpr const wchar_t *kProjectUrl = L"https://github.com/fanlusky/DirectKeycast";
+constexpr const wchar_t *kProjectUrl = L"https://github.com/yldm-ai/DirectKeycast";
 
 enum class Page
 {
@@ -296,7 +296,7 @@ VisualPtr BuildAboutPage()
                                ResetAppConfig();
                            }
                        })),
-        Row(L"项目主页", L"github.com/fanlusky/DirectKeycast", MakeButton(L"访问", []() { ShellExecuteW(nullptr, L"open", kProjectUrl, nullptr, nullptr, SW_SHOWNORMAL); })),
+        Row(L"项目主页", L"github.com/yldm-ai/DirectKeycast", MakeButton(L"访问", []() { ShellExecuteW(nullptr, L"open", kProjectUrl, nullptr, nullptr, SW_SHOWNORMAL); })),
     });
     return MakePage(L"关于", {introSection, files});
 }

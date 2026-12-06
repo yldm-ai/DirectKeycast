@@ -6,12 +6,28 @@ Rev of [Keycastow](https://github.com/brookhong/KeyCastOW).
 
 ![](https://i.postimg.cc/VLGnmh7W/image.png)
 
+## Install with Scoop
+
+```powershell
+scoop bucket add yldm https://github.com/yldm-ai/scoop-bucket
+scoop install yldm/directkeycast
+```
+
+This installs the published 0.0.2 release, which predates the current settings UI. It requires the Microsoft Visual C++ 2015–2022 x64 Redistributable. If needed, install it with `scoop bucket add extras` and `scoop install extras/vcredist2022`.
+
+Exit DirectKeycast from its tray menu before updating:
+
+```powershell
+scoop update
+scoop update directkeycast
+```
+
 ## How to build and run
 
 Requirements: Visual Studio 2022 or 2026 with the "Desktop development with C++" workload, CMake 3.25+, Git.
 
 ```powershell
-git clone --recursive https://github.com/fanlusky/DirectKeycast.git
+git clone --recursive https://github.com/yldm-ai/DirectKeycast.git
 cd DirectKeycast
 .\scripts\llaunch.ps1
 ```
