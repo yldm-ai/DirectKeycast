@@ -1989,7 +1989,13 @@ void AppLogo::Render(msimeui::DeviceResources &deviceResources)
 //
 namespace
 {
-const std::vector<OverlayStroke> kPreviewSample = {{{L"A"}}, {{L"S"}}, {{L"D"}}, {{L"F"}}, {{L"Space"}}, {{L"LCtrl", L"C"}}};
+const std::vector<OverlayStroke> kPreviewSample = {
+    {{L"A"}, 1, false, 0, false, 0},
+    {{L"S"}, 1, false, 0, false, 1},
+    {{L"D"}, 1, false, 0, false, 2},
+    {{L"F"}, 1, false, 0, false, 3},
+    {{L"Space"}, 1, false, 0, false, 4},
+    {{L"LCtrl", L"C"}, 1, false, 0, false, 5}};
 constexpr float kPreviewHeight = 150.0f;
 } // namespace
 

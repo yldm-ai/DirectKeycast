@@ -13,7 +13,7 @@ scoop bucket add yldm https://github.com/yldm-ai/scoop-bucket
 scoop install yldm/directkeycast
 ```
 
-This installs the published 0.0.2 release, which predates the current settings UI. It requires the Microsoft Visual C++ 2015–2022 x64 Redistributable. If needed, install it with `scoop bucket add extras` and `scoop install extras/vcredist2022`.
+This installs the latest stable release for Windows 10/11 x64. Version 1.0.0 includes the settings UI and uses a statically linked C++ runtime, so no separate Visual C++ Redistributable is required. You can also download `directkeycast.exe` or the portable ZIP from [Releases](https://github.com/yldm-ai/DirectKeycast/releases).
 
 Exit DirectKeycast from its tray menu before updating:
 
@@ -44,6 +44,8 @@ The scripts pick the newest installed Visual Studio, initialize the `msimeui` su
 | `scripts\build.ps1` | The underlying script: `-Configuration Debug\|Release`, `-Preset auto\|vs2026\|vs2022`, `-Fresh`, `-Run` |
 
 The wrappers forward extra arguments, e.g. `.\scripts\lcompile.ps1 -Preset vs2022 -Fresh`. You can also use the presets directly (`cmake --preset vs2026` then `cmake --build --preset vs2026-release`) or open the folder in Visual Studio.
+
+To run the overlay layout and row expiration tests, configure with `-DDIRECTKEYCAST_BUILD_TESTS=ON`, build Release, then run `ctest --test-dir build -C Release --output-on-failure`. After building Release, `./scripts/package.ps1` creates a standalone EXE, portable ZIP and `SHA256SUMS.txt` under `build/packages/<version>/`. For a separate CMake build directory, pass `-BuildDirectory <directory>`.
 
 For clangd, generate `.clangd` with the paths of your checkout:
 

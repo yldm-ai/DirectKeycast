@@ -24,6 +24,8 @@ struct OverlayStroke
     bool modifierOnly = false;
     ULONGLONG updatedAt = 0;
     bool startsRow = false;
+    // Keep the palette slot when earlier strokes are removed.
+    size_t colorIndex = 0;
 };
 inline std::vector<OverlayStroke> OverlayHistory;
 inline HWND D2DHwnd = nullptr;

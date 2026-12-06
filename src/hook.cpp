@@ -416,10 +416,12 @@ void AppendStroke(std::vector<std::wstring> keys, bool modifierOnly)
     PulseOverlay();
     auto &history = ::OverlayHistory;
     bool startsRow = false;
+    size_t colorIndex = history.empty() ? 0 : history.back().colorIndex + 1;
     // Replace the provisional modifier caps when their chord arrives.
     if (!history.empty() && history.back().modifierOnly && std::all_of(history.back().keys.begin(), history.back().keys.end(), [&](const std::wstring &key) { return std::find(keys.begin(), keys.end(), key) != keys.end(); }))
     {
         startsRow = history.back().startsRow;
+        colorIndex = history.back().colorIndex;
         history.pop_back();
     }
     if (!history.empty() && history.back().keys == keys && !modifierOnly)
@@ -437,7 +439,7 @@ void AppendStroke(std::vector<std::wstring> keys, bool modifierOnly)
             return;
         }
     }
-    history.push_back({std::move(keys), 1, modifierOnly, now, startsRow});
+    history.push_back({std::move(keys), 1, modifierOnly, now, startsRow, colorIndex});
     // Bound stored history as well as the measured visible row.
     if (history.size() > 4096)
     {

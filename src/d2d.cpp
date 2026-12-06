@@ -108,7 +108,7 @@ void OverlayLayout::Build(const std::vector<OverlayStroke> &history, float maxWi
                 width = (std::max)(width, unit * 1.7f);
             if (caps_.size() > begin)
                 x += kGap;
-            caps_.push_back({layout, x, 0.0f, width, size.first, size.second, 0, group, group + 1 == history.size(), home});
+            caps_.push_back({layout, x, 0.0f, width, size.first, size.second, 0, group, stroke.colorIndex, group + 1 == history.size(), home});
             x += width;
         }
         if (caps_.size() > begin)
@@ -204,7 +204,7 @@ void OverlayLayout::Draw(ID2D1RenderTarget *target, ID2D1SolidColorBrush *brush,
         }
         auto ink = ColorFromHex(cap.active ? (light ? 0x827346 : 0xd5c78e) : (light ? 0x414752 : 0xc3c7cf));
         if (::KeycastConfig.rainbowText && !cap.active)
-            ink = colors[cap.group % colors.size()];
+            ink = colors[cap.colorIndex % colors.size()];
         brush->SetColor(fade(ink));
         target->DrawTextLayout(D2D1::Point2F(x + (cap.width - cap.textWidth) / 2, y + (unit - cap.textHeight) / 2 - 1), cap.layout.Get(), brush);
         if (cap.home)

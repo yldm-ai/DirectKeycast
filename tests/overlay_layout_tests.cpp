@@ -36,6 +36,8 @@ void CheckRows(float fontSize)
     Check(std::abs(layout.Height() - (unit * 2 + 20)) < 0.01f, "Row height must include the inter-row gap");
 
     history.assign(16, {{L"A"}});
+    for (size_t i = 0; i < history.size(); ++i)
+        history[i].colorIndex = i;
     for (int rows = 1; rows <= 5; ++rows)
     {
         KeycastConfig.rows = rows;
@@ -45,6 +47,7 @@ void CheckRows(float fontSize)
         const float height = layout.Height();
         auto retained = history;
         retained.erase(retained.begin(), retained.begin() + layout.DiscardedStrokeCount());
+        Check(retained.front().colorIndex == static_cast<size_t>((6 - rows) * 3), "Overflow pruning must preserve the surviving palette slots");
         layout.Build(retained, threeKeyWidth);
         Check(layout.DiscardedStrokeCount() == 0 && std::abs(layout.Height() - height) < 0.01f, "Pruning expired rows must preserve the remaining row boundaries");
         Check(layout.Width() <= threeKeyWidth + 0.01f, "Rows must fit the available width");
@@ -73,12 +76,13 @@ void CheckRowTiming()
     Check(GetOverlayRowOpacity(1000, 2300, 1000) == 0.0f, "A row must be fully transparent at the fade deadline");
     Check(GetOverlayRowOpacity(3000, 2000, 1000) == 1.0f, "Clock bounds must not underflow");
 
-    OverlayHistory = {{{L"A"}, 1, false, 1000, true}, {{L"B"}, 1, false, 1800, true}, {{L"C"}, 1, false, 2200, true}};
+    OverlayHistory = {{{L"A"}, 1, false, 1000, true, 4}, {{L"B"}, 1, false, 1800, true, 5}, {{L"C"}, 1, false, 2200, true, 6}};
     InvalidateOverlayCache();
     TickOverlayAnimation(nullptr, 2150);
     Check(OverlayHistory.size() == 3 && OverlayHistory[0].updatedAt == 1000, "Moving a row upward must not reset its deadline");
     TickOverlayAnimation(nullptr, 2300);
     Check(OverlayHistory.size() == 2 && OverlayHistory.front().keys[0] == L"B", "Only the expired row must be removed");
+    Check(OverlayHistory[0].colorIndex == 5 && OverlayHistory[1].colorIndex == 6, "Expiring an older row must preserve every surviving stroke's palette slot");
     OverlayLayout layout;
     layout.Build(OverlayHistory, 2000);
     Check(layout.RowCount() == 2, "Surviving rows must stay separate after expiration");

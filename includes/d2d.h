@@ -46,6 +46,7 @@ class OverlayLayout
         float x, y, width, textWidth, textHeight;
         size_t row;
         size_t group;
+        size_t colorIndex;
         bool active, home;
     };
     std::vector<Cap> caps_;
