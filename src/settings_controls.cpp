@@ -105,7 +105,7 @@ bool Contains(const RectF &rect, const PointF &point)
 
 void FillRounded(msimeui::DeviceResources &dr, const RectF &rect, float radius, const D2D1_COLOR_F &color)
 {
-    ID2D1HwndRenderTarget *target = dr.GetRenderTarget();
+    ID2D1RenderTarget *target = dr.GetRenderTarget();
     ID2D1SolidColorBrush *brush = dr.GetSolidColorBrush(color);
     if (target && brush && color.a > 0.0f)
     {
@@ -115,7 +115,7 @@ void FillRounded(msimeui::DeviceResources &dr, const RectF &rect, float radius, 
 
 void StrokeRounded(msimeui::DeviceResources &dr, const RectF &rect, float radius, const D2D1_COLOR_F &color, float width)
 {
-    ID2D1HwndRenderTarget *target = dr.GetRenderTarget();
+    ID2D1RenderTarget *target = dr.GetRenderTarget();
     ID2D1SolidColorBrush *brush = dr.GetSolidColorBrush(color);
     if (target && brush && color.a > 0.0f)
     {
@@ -127,7 +127,7 @@ void StrokeRounded(msimeui::DeviceResources &dr, const RectF &rect, float radius
 
 void DrawLayout(msimeui::DeviceResources &dr, IDWriteTextLayout *layout, float x, float y, const D2D1_COLOR_F &color)
 {
-    ID2D1HwndRenderTarget *target = dr.GetRenderTarget();
+    ID2D1RenderTarget *target = dr.GetRenderTarget();
     ID2D1SolidColorBrush *brush = dr.GetSolidColorBrush(color);
     if (target && brush && layout)
     {
@@ -138,7 +138,7 @@ void DrawLayout(msimeui::DeviceResources &dr, IDWriteTextLayout *layout, float x
 // Draws single-line text vertically centered in `rect`, clipped to it.
 void DrawTextInRect(msimeui::DeviceResources &dr, const std::wstring &text, const std::wstring &family, float size, DWRITE_FONT_WEIGHT weight, const RectF &rect, const D2D1_COLOR_F &color, bool center = false)
 {
-    ID2D1HwndRenderTarget *target = dr.GetRenderTarget();
+    ID2D1RenderTarget *target = dr.GetRenderTarget();
     const auto layout = CreateLayout(text, family, size, weight, kUnboundedWidth, false);
     if (!target || !layout)
     {
@@ -235,7 +235,7 @@ void Label::Arrange(const RectF &finalRect)
 
 void Label::Render(msimeui::DeviceResources &deviceResources)
 {
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     IDWriteTextLayout *layout = EnsureLayout(bounds_.width);
     if (!target || !layout)
     {
@@ -315,7 +315,7 @@ void Divider::Arrange(const RectF &finalRect)
 
 void Divider::Render(msimeui::DeviceResources &deviceResources)
 {
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     ID2D1SolidColorBrush *brush = deviceResources.GetSolidColorBrush(GetTheme().divider);
     if (target && brush)
     {
@@ -415,7 +415,7 @@ void ToggleSwitch::Render(msimeui::DeviceResources &deviceResources)
     const RectF track = {bounds_.x, bounds_.y + (bounds_.height - 19.0f) * 0.5f, 38.0f, 19.0f};
     FillRounded(deviceResources, track, 9.5f, on_ ? theme.toggleOn : theme.toggleOff);
 
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     ID2D1SolidColorBrush *shadow = deviceResources.GetSolidColorBrush(D2D1::ColorF(0, 0, 0, 0.25f));
     ID2D1SolidColorBrush *knob = deviceResources.GetSolidColorBrush(theme.knob);
     if (!target || !shadow || !knob)
@@ -535,7 +535,7 @@ class DropdownMenu : public msimeui::Visual
 
     void Render(msimeui::DeviceResources &deviceResources) override
     {
-        ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+        ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
         if (!target)
         {
             return;
@@ -1395,7 +1395,7 @@ void ScrollViewer::Arrange(const RectF &finalRect)
 
 void ScrollViewer::Render(msimeui::DeviceResources &deviceResources)
 {
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     if (!target || !content_)
     {
         return;
@@ -1914,7 +1914,7 @@ void TitleBar::RenderButton(msimeui::DeviceResources &deviceResources, LRESULT b
         glyph[0] = hwnd && IsZoomed(hwnd) ? 0xE923 : 0xE922; // ChromeRestore : ChromeMaximize
     }
     // Grayscale like the native glyphs; ClearType leaves color fringes on these thin strokes.
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     const D2D1_TEXT_ANTIALIAS_MODE previousMode = target ? target->GetTextAntialiasMode() : D2D1_TEXT_ANTIALIAS_MODE_DEFAULT;
     if (target)
     {
@@ -1946,7 +1946,7 @@ void AppLogo::Arrange(const RectF &finalRect)
 
 void AppLogo::Render(msimeui::DeviceResources &deviceResources)
 {
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     if (!target)
     {
         return;
@@ -2029,7 +2029,7 @@ void OverlayPreview::EnsureLayouts()
 
 void OverlayPreview::Render(msimeui::DeviceResources &deviceResources)
 {
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     if (!target)
     {
         return;

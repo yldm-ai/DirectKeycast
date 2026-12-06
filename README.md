@@ -93,7 +93,8 @@ The wrappers forward extra arguments, for example `.\scripts\lcompile.ps1 -Prese
 DirectKeycast builds on the work of others:
 
 - [KeyCastOW](https://github.com/brookhong/KeyCastOW) by brookhong (MIT): the original keystroke visualizer that this project reimagines.
-- [msimeui](https://github.com/metasequoiaime/msimeui): the Direct2D / DirectWrite / TSF GUI library used for the settings window (git submodule).
+- [msimeui](https://github.com/metasequoiaime/msimeui) (GPL-3.0): the Direct2D / DirectWrite / TSF GUI library used for the settings window (git submodule).
+- [Material Symbols](https://github.com/google/material-design-icons) by Google (Apache-2.0): the settings sidebar icons.
 - Microsoft Windows, Win32, Direct2D, DirectWrite and WIC, which belong to their respective owners.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.

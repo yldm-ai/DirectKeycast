@@ -172,7 +172,7 @@ void DrawMenuIcon(ID2D1RenderTarget *target, ID2D1SolidColorBrush *brush, ID2D1S
 
 void DrawToggle(msimeui::DeviceResources &deviceResources, const MenuPalette &palette, float x, float y, bool on)
 {
-    ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+    ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
     ID2D1SolidColorBrush *trackBrush = deviceResources.GetSolidColorBrush(on ? palette.toggleOn : palette.toggleOff);
     ID2D1SolidColorBrush *knobBrush = deviceResources.GetSolidColorBrush(palette.knob);
     if (!target || !trackBrush || !knobBrush)
@@ -231,7 +231,7 @@ class TrayMenuItem : public msimeui::Visual
 
     void Render(msimeui::DeviceResources &deviceResources) override
     {
-        ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+        ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
         if (!target)
         {
             return;
@@ -359,7 +359,7 @@ class MenuChrome : public msimeui::Container
 
     void Render(msimeui::DeviceResources &deviceResources) override
     {
-        ID2D1HwndRenderTarget *target = deviceResources.GetRenderTarget();
+        ID2D1RenderTarget *target = deviceResources.GetRenderTarget();
         const MenuPalette palette = MakePalette();
         ID2D1SolidColorBrush *fill = deviceResources.GetSolidColorBrush(palette.background);
         ID2D1SolidColorBrush *stroke = deviceResources.GetSolidColorBrush(palette.border);

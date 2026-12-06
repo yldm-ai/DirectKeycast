@@ -13,7 +13,14 @@ DirectKeycast is released under the GNU General Public License v3.0 (see [LICENS
 
 - Upstream: https://github.com/metasequoiaime/msimeui (git submodule at `third_party/msimeui`)
 - Use: Win32 + Direct2D / DirectWrite GUI library with TSF text input, statically linked for the settings window, controls and SVG rendering.
-- msimeui is developed by the DirectKeycast author.
+- License: GNU General Public License v3.0, the same as DirectKeycast. Developed by the DirectKeycast author; the repository is archived and its code now lives in `ui/` of [MSIME-Windows](https://github.com/metasequoiaime/MSIME-Windows).
+
+## Material Symbols
+
+- Upstream: https://github.com/google/material-design-icons
+- Author: Google
+- License: Apache License 2.0
+- Use: the settings sidebar icons (appearance, overlay, hotkeys, about) in `src/svg_icons.cpp` are Material Symbols paths scaled to a 12-unit grid.
 
 ## System components
 
